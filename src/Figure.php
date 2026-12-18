@@ -17,42 +17,38 @@ class Figure
         $this->defence = $defence;
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->name;
     }
 
-    public function getHp()
+    public function getHp(): int
     {
         return $this->hp;
     }
 
-    public function getMaxHp()
+    public function getMaxHp(): int
     {
         return $this->maxHp;
     }
 
-    public function getAttack()
+    public function getAttack(): int
     {
         return $this->attack;
     }
 
-    public function getDefence()
+    public function getDefence(): int
     {
         return $this->defence;
     }
 
-    public function takeDamage(int $damage)
+    public function takeDamage(int $damage): void
     {
-        return $this->hp = $hp - $damage;
+        $this->hp = max(0, $this->hp - $damage); // max(0, ...) ersetzt einen negativen Wert durch 0
     }
 
     public function isDefeated(): bool
     {
-        if ($this->hp <= 0) {
-            return true;
-        } else {
-            return false;
-        }
+        return $this->hp <= 0;
     }
 }

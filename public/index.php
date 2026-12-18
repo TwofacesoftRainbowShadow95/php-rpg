@@ -1,0 +1,27 @@
+<?php
+
+require_once __DIR__ . '/../src/Figure.php';
+require_once __DIR__ . '/../src/Hero.php';
+require_once __DIR__ . '/../src/Monster.php';
+
+$goblin = new Figure('Goblin', 20, 20, 6, 1);
+
+$goblin->takeDamage(5);
+echo $goblin->getHp(), PHP_EOL;                 // erwartet: 15
+var_dump($goblin->isDefeated());       // erwartet: bool(false)
+
+$goblin->takeDamage(100);
+echo $goblin->getHp(), PHP_EOL;                 // erwartet: 0
+var_dump($goblin->isDefeated());       // erwartet: bool(true)
+
+$hero = new Hero('Aldric');
+echo $hero->getName() . ' Level ' . $hero->getLevel() . ' HP ' . $hero->getHp() . PHP_EOL;
+// erwartet: Aldric Level 1 HP 30
+
+$hero = new Hero('Aldric');
+$goblin = new Monster('Goblin', 20, 20, 6, 1, 10);   // letzter Wert: Erfahrung
+
+echo $hero->getName() . ' (Level ' . $hero->getLevel() . ') hat ' . $hero->getHp() . ' HP' . PHP_EOL;
+echo $goblin->getName() . ' gibt ' . $goblin->getXpReward() . ' XP' . PHP_EOL;
+$hero->takeDamage(5);        // geerbt aus Figure
+echo $hero->getHp();         // erwartet: 25
