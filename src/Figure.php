@@ -8,26 +8,51 @@ class Figure
     protected int $attack;
     protected int $defence;
 
-    public function __construct(string $name, int $hp, int $attack, int $defence)
+    public function __construct(string $name, int $hp, int $maxHp, int $attack, int $defence)
     {
         $this->name = $name;
         $this->hp = $hp;
+        $this->maxHp = $maxHp;
         $this->attack = $attack;
         $this->defence = $defence;
     }
 
-    public function __set($name, $value)
+    public function getName()
     {
-        throw new \Exception('Not implemented');
+        return $this->name;
+    }
+
+    public function getHp()
+    {
+        return $this->hp;
+    }
+
+    public function getMaxHp()
+    {
+        return $this->maxHp;
+    }
+
+    public function getAttack()
+    {
+        return $this->attack;
+    }
+
+    public function getDefence()
+    {
+        return $this->defence;
+    }
+
+    public function takeDamage(int $damage)
+    {
+        return $this->hp = $hp - $damage;
     }
 
     public function isDefeated(): bool
     {
-        return $this->hp <= 0;
-    }
-
-    public function takesDamage(int $damage): void
-    {
-        $this->hp = max(0, $this->hp - $damage);
+        if ($this->hp <= 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
