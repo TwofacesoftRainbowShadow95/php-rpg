@@ -10,6 +10,6 @@ function calculateDamage(Figure $attacker, Figure $defender): int
 function attack(Figure $attacker, Figure $defender): int
 {
     $damage = calculateDamage($attacker, $defender);
-    $newDefenderHp = $defender->takeDamage($damage);
+    $defender->takeDamage($damage); // eine Variable wie "$newDefenderHp = " ist nicht nötig? O.o fascinating O.o ^^
     return $damage;
 }
