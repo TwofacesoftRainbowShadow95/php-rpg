@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../src/Figure.php';
 require_once __DIR__ . '/../src/Hero.php';
 require_once __DIR__ . '/../src/Monster.php';
+require_once __DIR__ . '/../src/fight.php';
 
 $goblin = new Figure('Goblin', 20, 20, 6, 1);
 
@@ -24,4 +25,12 @@ $goblin = new Monster('Goblin', 20, 20, 6, 1, 10);   // letzter Wert: Erfahrung
 echo $hero->getName() . ' (Level ' . $hero->getLevel() . ') hat ' . $hero->getHp() . ' HP' . PHP_EOL;
 echo $goblin->getName() . ' gibt ' . $goblin->getXpReward() . ' XP' . PHP_EOL;
 $hero->takeDamage(5);        // geerbt aus Figure
-echo $hero->getHp();         // erwartet: 25
+echo 'Heros HP: ' . $hero->getHp() . PHP_EOL;         // erwartet: 25
+
+$hero = new Hero('Aldric');
+$goblin = new Monster('Goblin', 20, 20, 6, 1, 10);
+
+echo attack($hero, $goblin) . PHP_EOL;     // erwartet: 7
+echo $goblin->getHp() . PHP_EOL;           // erwartet: 13
+echo attack($goblin, $hero) . PHP_EOL;     // erwartet: 3
+echo $hero->getHp() . PHP_EOL;             // erwartet: 27

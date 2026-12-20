@@ -1,18 +1,15 @@
 <?php
 require_once __DIR__ . '/Figure.php';
-// require_once __DIR__ . '/Hero.php';
-// require_once __DIR__ . '/Monster.php';
 
-function calculateDamage(): int
+function calculateDamage(Figure $attacker, Figure $defender): int
 {
-    $attacker = new Figure();
-    $defender = new Figure();
-
-    if ($defender->takeDaamage()) {
-        # code...
-    }
-
+    $damage = max(1, $attacker->getAttack() - $defender->getDefence());
     return $damage;
 }
 
-function attack(): void {}
+function attack(Figure $attacker, Figure $defender): int
+{
+    $damage = calculateDamage($attacker, $defender);
+    $newDefenderHp = $defender->takeDamage($damage);
+    return $damage;
+}
