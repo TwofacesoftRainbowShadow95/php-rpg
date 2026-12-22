@@ -34,3 +34,13 @@ echo attack($hero, $goblin) . PHP_EOL;     // erwartet: 7
 echo $goblin->getHp() . PHP_EOL;           // erwartet: 13
 echo attack($goblin, $hero) . PHP_EOL;     // erwartet: 3
 echo $hero->getHp() . PHP_EOL;             // erwartet: 27
+
+$hero = new Hero('Aldric');
+$goblin = new Monster('Goblin', 20, 20, 6, 1, 10);
+
+for ($i = 1; $i <= 4; $i++) {
+    $result = fightRound($hero, $goblin);
+    print_r($result);
+    echo 'Held: ' . $hero->getHp() . ' HP, Goblin: ' . $goblin->getHp() . ' HP' . PHP_EOL;
+}
+echo 'XP des Helden: ' . $hero->getXp() . PHP_EOL;

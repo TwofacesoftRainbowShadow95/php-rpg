@@ -26,6 +26,6 @@ class Hero extends Figure
 
     public function gainXp(int $amount): void
     {
-        $this->xp = max(0, $this->xp + $amount);
+        $this->xp = $this->xp + $amount;
     }
 }
