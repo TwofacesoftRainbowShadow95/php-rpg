@@ -19,6 +19,18 @@ function attack(Figure $attacker, Figure $defender): int
 
 function fightRound(Hero $hero, Monster $monster): array
 {
+
+    if ($monster->isDefeated() || $hero->isDefeated()) {
+        return
+            [
+                'heroDamage' => 0,
+                'monsterDamage' => 0,
+                'monsterDefeated' => $monster->isDefeated(),
+                'heroDefeated' => $hero->isDefeated(),
+                'xpGained' => 0
+            ];
+    }
+
     $monsterDamage = 0;
     $xpGained = 0;
 
@@ -26,8 +38,7 @@ function fightRound(Hero $hero, Monster $monster): array
 
     if ($monster->isDefeated()) {
         $xpGained = $monster->getXpReward();
-        $hero->gainXp($monster->getXpReward());
-    } elseif ($hero->isDefeated()) {
+        $hero->gainXp($xpGained);
     } else {
         $monsterDamage = attack($monster, $hero);
     }

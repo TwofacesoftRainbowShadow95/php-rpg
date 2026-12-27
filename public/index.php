@@ -36,11 +36,15 @@ echo attack($goblin, $hero) . PHP_EOL;     // erwartet: 3
 echo $hero->getHp() . PHP_EOL;             // erwartet: 27
 
 $hero = new Hero('Aldric');
-$goblin = new Monster('Goblin', 20, 20, 6, 1, 10);
+$goblin = new Monster(name: 'Goblin', hp: 20, maxHp: 20, attack: 100, defence: 1, xpReward: 10);
 
 for ($i = 1; $i <= 4; $i++) {
     $result = fightRound($hero, $goblin);
     print_r($result);
-    echo 'Held: ' . $hero->getHp() . ' HP, Goblin: ' . $goblin->getHp() . ' HP' . PHP_EOL;
+    var_dump($result['monsterDefeated']);
+    var_dump($result['heroDefeated']);
+    echo 'Monster defeated: ' . ($result['monsterDefeated'] ? 'yes' : 'no') . PHP_EOL;
+    echo 'Hero defeated: ' . ($result['heroDefeated'] ? 'yes' : 'no') . PHP_EOL;
+    echo 'Aldaric: ' . $hero->getHp() . ' HP, Goblin: ' . $goblin->getHp() . ' HP' . PHP_EOL;
 }
 echo 'XP des Helden: ' . $hero->getXp() . PHP_EOL;
