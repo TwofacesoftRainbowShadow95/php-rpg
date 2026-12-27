@@ -66,3 +66,25 @@ $hero = new Hero('Aldric');
 echo $hero->getXpForNextLevel() . PHP_EOL;   // erwartet: 20
 echo $hero->getXpForNextLevel() . PHP_EOL;   // erwartet: wieder 20
 echo $hero->getLevel() . ' / ' . $hero->getXp() . PHP_EOL;   // erwartet: 1 / 0
+
+$hero = new Hero('Aldric');
+
+$goblin1 = new Monster('Goblin', 20, 20, 6, 1, 10);
+for ($i = 1; $i <= 3; $i++) {
+    $result = fightRound($hero, $goblin1);
+}
+echo $result['levelsGained'] . ' / ' . $hero->getLevel() . ' / ' . $hero->getXp() . PHP_EOL;
+// erwartet: 1 / 1 ... also: 0 / 1 / 10
+
+$goblin2 = new Monster('Goblin', 20, 20, 6, 1, 10);
+for ($i = 1; $i <= 3; $i++) {
+    $result = fightRound($hero, $goblin2);
+}
+echo $result['levelsGained'] . ' / ' . $hero->getLevel() . ' / ' . $hero->getXp() . PHP_EOL;
+// erwartet: 1 / 2 / 20
+
+$hero = new Hero('Aldric');
+$boss = new Monster('Boss', hp: 10, maxHp: 10, attack: 6, defence: 1, xpReward: 100);
+fightRound($hero, $boss);                  // Runde 1: Boss hat noch 3 HP
+$result = fightRound($hero, $boss);        // Runde 2: Boss fällt
+echo $result['levelsGained'] . ' / ' . $hero->getLevel() . PHP_EOL;   // erwartet: 5 / 6

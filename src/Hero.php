@@ -11,7 +11,7 @@ class Hero extends Figure
     {
         $this->level = 1;
         $this->xp = 0;
-        parent::__construct($name, 30, 30, 8, 3);
+        parent::__construct($name, hp: 30, maxHp: 30, attack: 8, defence: 3);
     }
 
     public function getLevel(): int

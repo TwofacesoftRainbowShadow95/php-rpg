@@ -27,18 +27,22 @@ function fightRound(Hero $hero, Monster $monster): array
                 'monsterDamage' => 0,
                 'monsterDefeated' => $monster->isDefeated(),
                 'heroDefeated' => $hero->isDefeated(),
-                'xpGained' => 0
+                'xpGained' => 0,
+                'levelsGained' => 0
             ];
     }
 
     $monsterDamage = 0;
     $xpGained = 0;
+    $levelsGainedBefore = $hero->getLevel();
+    $levelsGainedAfter = 0;
 
     $heroDamage = attack($hero, $monster);
 
     if ($monster->isDefeated()) {
         $xpGained = $monster->getXpReward();
         $hero->gainXp($xpGained);
+        $levelsGainedAfter = $hero->getLevel() - $levelsGainedBefore;
     } else {
         $monsterDamage = attack($monster, $hero);
     }
@@ -48,6 +52,7 @@ function fightRound(Hero $hero, Monster $monster): array
             'monsterDamage' => $monsterDamage,
             'monsterDefeated' => $monster->isDefeated(),
             'heroDefeated' => $hero->isDefeated(),
-            'xpGained' => $xpGained
+            'xpGained' => $xpGained,
+            'levelsGained' => $levelsGainedAfter
         ];
 }
