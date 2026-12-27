@@ -48,3 +48,16 @@ for ($i = 1; $i <= 4; $i++) {
     echo 'Aldaric: ' . $hero->getHp() . ' HP, Goblin: ' . $goblin->getHp() . ' HP' . PHP_EOL;
 }
 echo 'XP des Helden: ' . $hero->getXp() . PHP_EOL;
+
+$hero = new Hero('Aldric');
+$hero->gainXp(10);
+echo $hero->getLevel() . ' / ' . $hero->getXp() . PHP_EOL;       // erwartet: 1 / 10
+
+$hero->gainXp(10);
+echo $hero->getLevel() . ' / ' . $hero->getHp() . '/' . $hero->getMaxHp() . PHP_EOL;   // erwartet: 2 / 35/35
+echo $hero->getAttack() . ' / ' . $hero->getDefence() . PHP_EOL;                      // erwartet: 10 / 4
+
+$hero2 = new Hero('Test');
+$hero2->gainXp(100);
+echo $hero2->getLevel() . ' / ' . $hero2->getMaxHp() . PHP_EOL;  // erwartet: 6 / 55
+echo $hero2->getAttack() . ' / ' . $hero2->getDefence() . PHP_EOL;   // erwartet: 18 / 8
