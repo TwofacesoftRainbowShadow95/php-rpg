@@ -27,5 +27,22 @@ class Hero extends Figure
     public function gainXp(int $amount): void
     {
         $this->xp = $this->xp + $amount;
+        while ($this->xp >= $this->getXpForNextLevel()) {
+            $this->levelUp();
+        }
+    }
+
+    public function getXpForNextLevel(): int
+    {
+        return $this->level * 20;
+    }
+
+    protected function levelUp(): void
+    {
+        $this->level += 1;
+        $this->maxHp += 5;
+        $this->hp = $this->maxHp;
+        $this->attack += 2;
+        $this->defence += 1;
     }
 }
