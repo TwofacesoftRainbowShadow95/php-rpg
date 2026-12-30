@@ -1,6 +1,6 @@
 <?php
 
-// php -S localhost:8888 -t public      Terminalausgabe: [Wed Dec 30 22:38:00 2026] PHP 8.5.13 Development Server (http://localhost:8888) started
+// php -S localhost:8888 -t public      Strg + C to exit     Terminalausgabe: [Wed Dec 30 22:38:00 2026] PHP 8.5.13 Development Server (http://localhost:8888) started
 
 require_once __DIR__ . '/../src/data.php';
 require_once __DIR__ . '/../src/fight.php';
