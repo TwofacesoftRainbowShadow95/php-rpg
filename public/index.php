@@ -19,8 +19,27 @@ if (!isset($_SESSION['hero'], $_SESSION['monsterIndex'], $_SESSION['monster'])) 
 $hero = $_SESSION['hero'];
 // $hero->takeDamage(1);
 $monster = $_SESSION['monster'];
+?>
 
-echo '<p>Hero\'s name is ' . $hero->getName() . '.</p>';
-echo '<p>Hero HP are ' . $hero->getHp() . '.</p>';
-echo '<p>Monster\'s name is ' . $monster->getName() . '.</p>';
-echo '<p>Monster HP are ' . $monster->getHp() . '.</p>';
+<!DOCTYPE html>
+<html lang="de">
+
+</html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1">
+    <title>PHP RPG</title>
+    <link rel="icon" href="data:,">
+</head>
+
+<body>
+    <main>
+        <section class="card">
+            <h2><?= htmlspecialchars($hero->getName()) ?>></h2>
+            <p>Level1 <?= $hero->getLevel() ?></p>
+        </section>
+    </main>
+</body>
+
+</html>
